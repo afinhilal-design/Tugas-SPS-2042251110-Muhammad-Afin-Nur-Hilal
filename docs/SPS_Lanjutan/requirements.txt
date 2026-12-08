@@ -1,0 +1,6 @@
+-r requirements_gui.txt
+openpyxl>=3.1.2,<4
+scikit-learn>=1.5,<1.9
+python-docx>=1.1,<2
+pytest>=8,<9
+./rust

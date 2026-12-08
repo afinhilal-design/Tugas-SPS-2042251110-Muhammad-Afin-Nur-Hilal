@@ -1,0 +1,24 @@
+# Lingkungan lokal dan berkas hasil kompilasi
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.pyd
+*.so
+SPS_Lanjutan/rust/target/
+.env
+.DS_Store
+Thumbs.db
+
+# Arsip sumber dan eksekusi lokal
+Datasets.zip
+SPS_Lanjutan/ulangan/
+SPS_Lanjutan/ulangan_*/
+SPS_Lanjutan/pages_baru/
+SPS_Lanjutan/uji_sinus/
+*.aux
+*.log
+*.synctex.gz
+~$*
+

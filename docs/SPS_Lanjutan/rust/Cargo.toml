@@ -1,0 +1,16 @@
+[package]
+name = "sps-lanjut"
+version = "1.0.0"
+edition = "2021"
+
+[lib]
+name = "sps_rust"
+crate-type = ["cdylib","rlib"]
+
+[features]
+extension-module = ["pyo3/extension-module"]
+
+[dependencies]
+pyo3 = { version = "=0.25.1", features = ["abi3-py310"] }
+numpy = "=0.25.0"
+rustfft = "=6.4.1"

@@ -1,0 +1,22 @@
+{
+  "python": "3.12.16",
+  "sistem": "Linux",
+  "arsitektur": "x86_64",
+  "rust": "rustc 1.88.0 (6b00bc388 2025-06-23)",
+  "paket": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8",
+    "openpyxl": "3.1.5",
+    "scikit-learn": "1.8.0",
+    "PySide6-Essentials": "6.8.3",
+    "pytest": "8.4.2",
+    "python-docx": "1.2.0",
+    "sps-lanjut": "1.0.0"
+  },
+  "arsip": "Datasets.zip",
+  "sha256": "14804d048b5fbc9b41138066c3481f2900649f554e69eb8d6b0d07a75d10b963",
+  "benih_bootstrap": 2042251110,
+  "benih_lipatan": 42
+}

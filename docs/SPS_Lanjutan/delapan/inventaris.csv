@@ -1,0 +1,9 @@
+nomor,dataset,folder,file_sinyal,rekaman_atau_blok,deret_kanal,baris_sinyal,nilai_sensor_diolah,baris_fft,nilai_amplitudo,rekaman_tanpa_fft_N_kurang_3,jendela_ma,blok_uap,satuan_frekuensi,contoh_rekaman,contoh_bagian,contoh_kanal
+1,Kalibrasi e-nose,01_kalibrasi,419,788,36248,609374,28031204,305261,14042006,25,7,,Hz,R0001,20220414-bingtong-30ppm-1 / segmen 1,kolom_13
+2,Potongan daging sapi,02_potongan_sapi,1,12,132,26640,293040,13332,146652,0,7,,siklus/menit,R0001,1.Inside-Outside,MQ135
+3,Rekaman sensor MOX,03_sensor_mox,1,420,2940,126000,882000,63420,443940,0,7,,,,,
+4,Buah dan sayur,04_buah_sayur,40,276,621,18174,23339,9279,12029,10,7,,siklus/pengamatan,R0011,apple1 / MQ135,MQ135
+5,Respons sensor uap,05_respons_uap,1,48,2688,3800,212800,1948,109088,0,7,80,Hz,R0001,Raw Data / blok 01,IDA01_S01
+6,Campuran NH₃ dan H₂,06_campuran_nh3_h2,1,35,350,52535,525350,26285,262850,0,7,,siklus/pengamatan,R0001,Kondisi 01,feature_1
+7,Modulasi termal,07_modulasi_termal,1,99,2970,1485,44550,792,23760,0,7,,siklus/V,R0001,Sampel 01,sensor_01
+8,Campuran daging,08_campuran_daging,420,420,4200,32400,324000,16620,166200,0,7,,siklus/pengamatan,R0001,S000_1,MQ2

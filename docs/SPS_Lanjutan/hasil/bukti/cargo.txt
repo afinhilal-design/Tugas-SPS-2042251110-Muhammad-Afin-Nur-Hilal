@@ -1,0 +1,13 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (rust/target/debug/deps/sps_rust-0370c892b9fff123)
+
+running 6 tests
+test tests::commutes ... ok
+test tests::gain ... ok
+test tests::impulse ... ok
+test tests::manual ... ok
+test tests::dft4 ... ok
+test tests::bandstop_dc ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

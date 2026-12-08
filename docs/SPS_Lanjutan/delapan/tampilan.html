@@ -1,0 +1,1179 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Laboratorium sinyal · Delapan dataset</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f3f6f6;
+        color: #18303e;
+        font:
+          15px/1.48 "Segoe UI",
+          Arial,
+          sans-serif;
+        --teal: #007b72;
+        --line: #dce4e6;
+        --muted: #526873;
+      }
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button,
+      select {
+        background: #fff;
+        border: 1px solid #c8d5d9;
+        border-radius: 7px;
+        padding: 8px 12px;
+      }
+      button:hover {
+        background: #edf5f4;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      canvas:focus-visible {
+        outline: 3px solid #dd9718;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      main {
+        max-width: 1650px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: 244px minmax(0, 1fr);
+        min-height: 100vh;
+      }
+      aside {
+        background: #122f3e;
+        color: #f6fafb;
+        padding: 29px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      header {
+        padding: 0 12px 25px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      header strong {
+        display: block;
+        font-size: 18px;
+        letter-spacing: -0.35px;
+      }
+      header small,
+      aside small {
+        color: #bcd0d7;
+      }
+      #logo {
+        display: flex;
+        gap: 3px;
+        align-items: center;
+        height: 38px;
+      }
+      #logo i {
+        width: 4px;
+        background: #55dec7;
+        border-radius: 4px;
+      }
+      aside button {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        color: #e0ebef;
+        border: 0;
+        font-size: 14px;
+        padding: 12px;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      aside button:hover {
+        background: #203f50;
+      }
+      aside button[aria-current="true"] {
+        background: #c1f2e7;
+        color: #123e3c;
+        font-weight: 650;
+      }
+      aside button span {
+        font:
+          12px Consolas,
+          monospace;
+        opacity: 0.76;
+      }
+      aside label,
+      .over {
+        font-size: 11px;
+        letter-spacing: 1.7px;
+        text-transform: uppercase;
+        font-weight: bold;
+      }
+      aside label {
+        color: #a7c0cb;
+        margin: 18px 12px 0;
+      }
+      aside footer {
+        margin-top: auto;
+        padding: 22px 12px 0;
+        color: #e0ebef;
+        font-size: 13px;
+      }
+      article {
+        min-width: 0;
+        padding: 30px clamp(16px, 3.1vw, 56px) 25px;
+      }
+      .over {
+        color: var(--teal);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(24px, 2.4vw, 36px);
+        letter-spacing: -1.2px;
+        margin: 4px 0 4px;
+        line-height: 1.2;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.3px;
+      }
+      p,
+      small,
+      .muted {
+        color: var(--muted);
+      }
+      small {
+        font-size: 13px;
+      }
+      #note {
+        max-width: 940px;
+        margin-top: 9px;
+      }
+      #stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 22px 0 20px;
+        padding: 18px 0;
+        border-block: 1px solid #d1dddd;
+      }
+      #stats div {
+        padding-left: 20px;
+        border-left: 1px solid #cfdcde;
+      }
+      #stats div:first-child {
+        padding: 0;
+        border: 0;
+      }
+      #stats b {
+        display: block;
+        font-size: 25px;
+        letter-spacing: -0.5px;
+        font-variant-numeric: tabular-nums;
+      }
+      .controls {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 15px;
+        margin-bottom: 18px;
+      }
+      .controls label {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .controls select {
+        margin-top: 5px;
+        width: 100%;
+        font-size: 14px;
+        font-weight: 400;
+        height: 40px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 19px 21px;
+        margin: 15px 0;
+        box-shadow: 0 2px 4px #19303804;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .row button {
+        font-size: 13px;
+        padding: 6px 11px;
+      }
+      .row .primary {
+        color: white;
+        background: #00756b;
+        border-color: #00756b;
+      }
+      .right {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .legend {
+        display: flex;
+        gap: 16px;
+        font-size: 13px;
+        align-items: center;
+      }
+      .legend i {
+        display: inline-block;
+        width: 18px;
+        height: 3px;
+        margin: 0 6px 3px 0;
+      }
+      .chart {
+        position: relative;
+        margin-top: 12px;
+      }
+      canvas {
+        width: 100%;
+        display: block;
+        height: 252px;
+        touch-action: pan-y;
+        cursor: crosshair;
+      }
+      #freq {
+        height: 216px;
+      }
+      .tip {
+        position: absolute;
+        pointer-events: none;
+        background: #142e3df5;
+        color: #fff;
+        padding: 9px 12px;
+        white-space: pre;
+        line-height: 1.6;
+        font-size: 13px;
+        border-radius: 6px;
+        font-variant-numeric: tabular-nums;
+        z-index: 2;
+      }
+      .meta {
+        margin-top: 6px;
+        display: flex;
+        gap: 7px 22px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .meta b {
+        color: #203947;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      th {
+        font-size: 12px;
+        background: #eff5f5;
+        color: #324e5b;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td button {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        color: var(--teal);
+        font-weight: 600;
+      }
+      .error {
+        color: #9c3316;
+      }
+      #mobile {
+        display: none;
+      }
+      details {
+        margin: 15px 0;
+        color: #47616e;
+        font-size: 14px;
+      }
+      summary {
+        font-weight: 600;
+        cursor: pointer;
+      }
+      details p {
+        margin: 9px 0;
+      }
+      #origin {
+        overflow-wrap: anywhere;
+      }
+      #busy {
+        margin: 12px 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 970px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        aside {
+          padding: 12px 20px;
+          flex-direction: row;
+          align-items: center;
+          flex-wrap: wrap;
+        }
+        header {
+          padding: 0;
+          margin-right: auto;
+        }
+        aside footer,
+        nav,
+        aside label {
+          display: none;
+        }
+        aside > button {
+          width: auto;
+        }
+        #mobile {
+          display: block;
+          max-width: 100%;
+          font-size: 14px;
+          padding: 7px;
+          color: #153a46;
+        }
+        article {
+          padding-top: 21px;
+        }
+      }
+      @media (max-width: 610px) {
+        #mobile {
+          width: 100%;
+        }
+        article {
+          padding-inline: 13px;
+        }
+        .panel {
+          padding: 14px 12px;
+        }
+        #stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px 0;
+        }
+        #stats div:nth-child(odd) {
+          padding: 0;
+          border: 0;
+        }
+        #stats b {
+          font-size: 22px;
+        }
+        .controls {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .controls label:first-child {
+          grid-column: 1/-1;
+        }
+        .legend {
+          font-size: 12px;
+        }
+        header strong {
+          font-size: 16px;
+        }
+        header small {
+          font-size: 11px;
+        }
+        canvas {
+          height: 230px;
+        }
+        aside {
+          padding: 10px 14px;
+        }
+      }
+      .barRow {
+        width: 100%;
+        text-align: left;
+        padding: 7px 0;
+        border: 0;
+        display: grid;
+        grid-template-columns: minmax(125px, 28%) 1fr minmax(82px, 15%);
+        gap: 12px;
+        font-size: 14px;
+        align-items: center;
+      }
+      .barTrack {
+        height: 13px;
+        background: #eef3f5;
+        border-radius: 3px;
+        overflow: hidden;
+      }
+      .barTrack i {
+        height: 100%;
+        display: block;
+        background: #13867c;
+        border-radius: 3px;
+        min-width: 1px;
+      }
+      .barRow.current .barTrack i {
+        background: #863abc;
+      }
+      .barRow b {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      #bars {
+        margin: 14px 0 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <aside>
+        <header>
+          <div id="logo" aria-hidden="true">
+            <i style="height: 11px"></i><i style="height: 25px"></i
+            ><i style="height: 36px"></i><i style="height: 19px"></i
+            ><i style="height: 9px"></i>
+          </div>
+          <div>
+            <strong>Lab Sinyal</strong><small>Teknik Instrumentasi · ITS</small>
+          </div>
+        </header>
+        <button id="all">Ikhtisar 8 dataset</button><label>Dataset</label>
+        <nav></nav>
+        <select aria-label="Pilih dataset" id="mobile"></select>
+        <footer>
+          Muhammad Afin Nur Hilal<br /><small
+            >2042251110<br />Sistem Pengolahan Sinyal</small
+          >
+        </footer>
+      </aside>
+      <article>
+        <div class="over" id="eyebrow"></div>
+        <h1 id="title"></h1>
+        <p id="note"></p>
+        <div id="stats"></div>
+        <section id="overview"></section>
+        <section id="explore">
+          <div class="controls">
+            <label>Rekaman atau blok<select id="record"></select></label
+            ><label>Kanal<select id="channel"></select></label
+            ><label
+              >Rerata bergerak<select id="window">
+                <option value="1">1 titik (asli)</option>
+                <option value="3">3 titik</option>
+                <option value="5">5 titik</option>
+                <option value="7" selected>7 titik</option>
+                <option value="11">11 titik</option>
+                <option value="21">21 titik</option>
+                <option value="51">51 titik</option>
+                <option value="101">101 titik</option>
+              </select></label
+            >
+          </div>
+          <p id="busy" role="status"></p>
+          <div id="charts">
+            <section class="panel">
+              <div class="row">
+                <h2>Sinyal pengukuran</h2>
+                <div class="legend">
+                  <span><i style="background: #933ec1"></i>Asli</span
+                  ><span
+                    ><i style="background: #008579"></i><b id="ma"></b
+                  ></span>
+                </div>
+                <div class="right">
+                  <button id="reset">Atur ulang zoom</button
+                  ><button id="pic">PNG</button
+                  ><button class="primary" id="csv">Unduh CSV</button>
+                </div>
+              </div>
+              <div class="chart">
+                <canvas
+                  id="time"
+                  tabindex="0"
+                  aria-label="Grafik sinyal. Seret untuk memperbesar. Gunakan panah kiri atau kanan untuk membaca titik."
+                ></canvas>
+                <div class="tip" hidden></div>
+              </div>
+              <div class="meta" id="sigmeta"></div>
+            </section>
+            <section class="panel">
+              <div class="row">
+                <h2>Spektrum setelah filter</h2>
+                <div class="right">
+                  <label
+                    ><small>Rentang </small
+                    ><select id="band">
+                      <option value="1">Penuh</option>
+                      <option value=".25">25% awal</option>
+                      <option value=".1">10% awal</option>
+                    </select></label
+                  ><button id="pf">PNG</button
+                  ><button id="cf" class="primary">Unduh CSV</button>
+                </div>
+              </div>
+              <div class="chart">
+                <canvas
+                  id="freq"
+                  tabindex="0"
+                  aria-label="Spektrum amplitudo satu sisi"
+                ></canvas>
+                <div class="tip" hidden></div>
+              </div>
+              <div class="meta" id="fftmeta"></div>
+            </section>
+            <p id="origin"></p>
+            <details>
+              <summary>Cara membaca grafik dan menghitung nilai</summary>
+              <p>
+                Seret pada grafik sinyal untuk memperbesar bagian tertentu.
+                Arahkan penunjuk ke grafik untuk melihat nilainya. Tombol PNG
+                menyimpan tampilan grafik, sedangkan CSV memuat seluruh titik
+                rekaman yang dipilih. Pembesaran mempertahankan spektrum
+                lengkap.
+              </p>
+              <p>
+                MA7 mengikuti tugas awal. Di tepi, rata-rata memakai titik yang
+                tersedia. RMS mengukur besar perubahan, sedangkan rasio
+                kekasaran membandingkan simpangan baku beda pertama sesudah dan
+                sebelum filter. Rasio mendekati nol berarti kurva lebih halus.
+              </p>
+              <p>
+                Spektrum memakai data terfilter yang dikurangi reratanya,
+                jendela Hann simetris, lalu transformasi satu sisi dengan
+                koreksi amplitudo. Puncak mengabaikan DC. Diperlukan minimal
+                tiga titik. Untuk data yang sangat pendek, tafsirkan puncak
+                dengan hati-hati.
+              </p>
+            </details>
+          </div>
+        </section>
+        <p id="mode"></p>
+      </article>
+    </main>
+    <script>
+      "use strict";
+      const data = KATALOG_DATA,
+        full = VERSI_PENUH;
+      const $ = (id) => document.getElementById(id),
+        num = (x, k = 5) =>
+          Number.isFinite(x)
+            ? x !== 0 && Math.abs(x) < 10 ** -k
+              ? x.toExponential(3)
+              : x.toLocaleString("id-ID", { maximumFractionDigits: k })
+            : "—";
+      const pad = (n) => String(n).padStart(2, "0"),
+        choose = (el, pairs) =>
+          el.replaceChildren(...pairs.map(([v, t]) => new Option(t, v)));
+      let d,
+        rec,
+        x,
+        y,
+        t,
+        f,
+        a,
+        span,
+        request = 0,
+        block = null,
+        models = {},
+        drag = null;
+      const nav = document.querySelector("nav"),
+        palette = ["#933ec1", "#008579"];
+      for (const entry of data) {
+        const btn = document.createElement("button");
+        btn.innerHTML = "<span>" + pad(entry.id) + "</span>";
+        btn.append(entry.nama);
+        btn.onclick = () => openSet(entry.id);
+        nav.append(btn);
+      }
+      choose($("mobile"), [
+        [0, "Ikhtisar 8 dataset"],
+        ...data.map((v) => [v.id, pad(v.id) + "   " + v.nama]),
+      ]);
+      $("mobile").onchange = (e) => openSet(+e.target.value);
+      $("all").onclick = () => openSet(0);
+      function counts() {
+        const key = $("measure").value;
+        const total = data.reduce((s, v) => s + v[key], 0);
+        const max = Math.max(...data.map((v) => v[key]));
+        $("bars").replaceChildren();
+        for (const v of data) {
+          const row = document.createElement("button");
+          row.className = "barRow" + (d === v ? " current" : "");
+          row.title = num((v[key] / total) * 100, 2) + "% dari total";
+          row.innerHTML =
+            "<span>" +
+            v.nama +
+            "</span><span class='barTrack'><i style='width:" +
+            (100 * v[key]) / max +
+            "%'></i></span><b>" +
+            num(v[key]) +
+            "</b>";
+          row.onclick = () => openSet(v.id);
+          $("bars").append(row);
+        }
+        $("share").textContent = d
+          ? d.nama +
+            " mencakup " +
+            num((d[key] / total) * 100, 2) +
+            "% dari total " +
+            num(total) +
+            " " +
+            $("measure").selectedOptions[0].text.toLowerCase() +
+            "."
+          : "Total " +
+            num(total) +
+            " " +
+            $("measure").selectedOptions[0].text.toLowerCase() +
+            " dalam delapan dataset.";
+      }
+      function openSet(id) {
+        request++;
+        d = data.find((v) => v.id === id);
+        $("mobile").value = id;
+        [...nav.children].forEach((b, i) =>
+          b.setAttribute("aria-current", i + 1 === id),
+        );
+        $("all").setAttribute("aria-current", !id);
+        $("eyebrow").textContent = id
+          ? "Dataset " + pad(id) + " / 08"
+          : "Sistem Pengolahan Sinyal";
+        $("title").textContent = d ? d.nama : "Ikhtisar pengukuran";
+        $("note").textContent = d
+          ? d.catatan
+          : "Jumlah rekaman mencakup blok analisis dan salinan dalam arsip awal. Pilih nama dataset untuk membuka rinciannya.";
+        const rows = d ? [d] : data;
+        $("stats").innerHTML = [
+          ["berkas", "Berkas sinyal"],
+          ["rekaman", "Rekaman / blok"],
+          ["baris", "Baris sinyal"],
+          ["nilai", "Nilai sensor"],
+        ]
+          .map(
+            ([k, l]) =>
+              "<div><small>" +
+              l +
+              "</small><b>" +
+              num(rows.reduce((s, v) => s + v[k], 0)) +
+              "</b></div>",
+          )
+          .join("");
+        const inv = !d || !d.daftar.length;
+        $("explore").hidden = inv;
+        $("overview").hidden = !inv;
+        $("mode").textContent = full
+          ? "Versi lengkap · Data tersimpan lokal."
+          : "Versi ringkas · Satu rekaman per dataset bergrafik. Buka Dashboard.html dari paket lengkap untuk memilih seluruh rekaman.";
+        if (inv) {
+          $("overview").innerHTML =
+            '<section class="panel"><div class="row"><h2>Cakupan arsip</h2><button id="saveInv">Unduh inventaris CSV</button></div><div class="scroll"><table><thead><tr><th>Dataset</th><th>Berkas</th><th>Rekaman</th><th>Deret kanal</th><th>Baris</th><th>Median rasio MA7</th></tr></thead><tbody>' +
+            rows
+              .map(
+                (v) =>
+                  '<tr><td><button data-id="' +
+                  v.id +
+                  '">' +
+                  v.nama +
+                  "</button></td><td>" +
+                  num(v.berkas) +
+                  "</td><td>" +
+                  num(v.rekaman) +
+                  "</td><td>" +
+                  num(v.deret) +
+                  "</td><td>" +
+                  num(v.baris) +
+                  "</td><td>" +
+                  (v.jumlah ? num(v.median, 3) : "Inventaris") +
+                  "</td></tr>",
+              )
+              .join("") +
+            '</tbody></table></div><p style="margin-top:14px">Median merangkum rasio kekasaran per deret yang memiliki simpangan baku beda pertama terukur. Setiap deret mendapat bobot sama.</p></section>';
+          if (d) $("overview").querySelector("p").remove();
+          $("overview").insertAdjacentHTML(
+            "afterbegin",
+            '<section class="panel"><div class="row"><h2>Perbandingan delapan dataset</h2><select id="measure" aria-label="Besaran yang dibandingkan"><option value="rekaman">Rekaman atau blok</option><option value="berkas">Berkas</option><option value="baris">Baris sinyal</option><option value="deret">Deret kanal</option><option value="nilai">Nilai sensor</option></select></div><div id="bars"></div><small id="share"></small></section>',
+          );
+          $("measure").onchange = counts;
+          counts();
+          document
+            .querySelectorAll("[data-id]")
+            .forEach((b) => (b.onclick = () => openSet(+b.dataset.id)));
+          $("saveInv").onclick = () =>
+            save(
+              "inventaris.csv",
+              [
+                "nomor,dataset,berkas,rekaman,deret,baris,nilai,median_rasio_MA7",
+                ...rows.map((v) =>
+                  [
+                    v.id,
+                    v.nama,
+                    v.berkas,
+                    v.rekaman,
+                    v.deret,
+                    v.baris,
+                    v.nilai,
+                    v.median,
+                  ].join(","),
+                ),
+              ].join("\n"),
+              "text/csv",
+            );
+          return;
+        }
+        choose(
+          $("record"),
+          d.daftar.map((r) => [
+            r.id,
+            r.id + "   " + r.nama + "  ·  " + num(r.n) + " titik",
+          ]),
+        );
+        $("record").value = d.pilih;
+        $("window").value = "7";
+        $("band").value = "1";
+        loadRecord(true);
+      }
+      function kirimBlok(key, str) {
+        document.currentScript.receive(key, str);
+      }
+      async function fetchBlock(key) {
+        if (block?.key === key) return block.obj;
+        const embedded = document.getElementById("blok-" + key);
+        const payload =
+          embedded?.textContent ??
+          (await new Promise((ok, fail) => {
+            const script = document.createElement("script");
+            script.src = "blok/" + key + ".js";
+            script.receive = (id, str) =>
+              id === key ? ok(str) : fail(Error("Blok berbeda."));
+            script.onerror = () =>
+              fail(
+                Error(
+                  "Ekstrak seluruh ZIP dan letakkan folder blok di samping Dashboard.html.",
+                ),
+              );
+            script.onload = () => script.remove();
+            document.head.appendChild(script);
+          }));
+        const bytes = Uint8Array.from(atob(payload), (c) => c.charCodeAt(0));
+        const stream = new Blob([bytes])
+          .stream()
+          .pipeThrough(new DecompressionStream("gzip"));
+        const obj = await new Response(stream).json();
+        block = { key, obj };
+        return obj;
+      }
+      async function loadRecord(first = false) {
+        const ticket = ++request,
+          desc = d.daftar.find((v) => v.id === $("record").value),
+          old = $("channel").value;
+        $("charts").hidden = true;
+        $("busy").className = "";
+        $("busy").textContent = "Membaca rekaman…";
+        try {
+          const obj =
+            desc.id === d.pilih
+              ? d.contoh
+              : (await fetchBlock(desc.blok))[desc.id];
+          if (ticket !== request) return;
+          rec = obj;
+          choose(
+            $("channel"),
+            rec.kolom.map((v) => [v, v]),
+          );
+          const preferred = first ? d.kanal : old;
+          if (rec.kolom.includes(preferred)) $("channel").value = preferred;
+          $("origin").textContent =
+            "Sumber  ·  " + rec.file + "  /  " + desc.nama;
+          $("busy").textContent = "";
+          $("charts").hidden = false;
+          compute();
+        } catch (err) {
+          if (ticket === request) {
+            $("busy").textContent = err.message;
+            $("busy").className = "error";
+          }
+        }
+      }
+      function mean(v) {
+        return v.reduce((s, u) => s + u, 0) / v.length;
+      }
+      function rough(v) {
+        const diff = v.slice(1).map((u, i) => u - v[i]),
+          m = mean(diff);
+        return Math.sqrt(mean(diff.map((u) => (u - m) ** 2)));
+      }
+      // Transformasi Cooley–Tukey dengan faktor campuran untuk panjang sebarang.
+      function transform(v) {
+        const n = v.length;
+        if (n === 1) return [[v[0], 0]];
+        let p = 2;
+        while (p * p <= n && n % p) p++;
+        if (n % p) p = n;
+        const m = n / p,
+          parts = Array.from({ length: p }, (_, j) =>
+            transform(Array.from({ length: m }, (_, i) => v[j + p * i])),
+          );
+        const c = v.map((_, k) => Math.cos((2 * Math.PI * k) / n)),
+          s = v.map((_, k) => -Math.sin((2 * Math.PI * k) / n));
+        return Array.from({ length: n }, (_, k) => {
+          let re = 0,
+            im = 0;
+          for (let j = 0; j < p; j++) {
+            const [u, w] = parts[j][k % m],
+              q = (j * k) % n;
+            re += c[q] * u - s[q] * w;
+            im += s[q] * u + c[q] * w;
+          }
+          return [re, im];
+        });
+      }
+      function spectrum(v) {
+        const n = v.length;
+        if (n < 3) return [];
+        const mu = mean(v),
+          w = v.map(
+            (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (n - 1)),
+          ),
+          sum = mean(w) * n;
+        return transform(v.map((z, i) => (z - mu) * w[i]))
+          .slice(0, Math.floor(n / 2) + 1)
+          .map(
+            ([re, im], k) =>
+              (Math.hypot(re, im) * (k === 0 || 2 * k === n ? 1 : 2)) / sum,
+          );
+      }
+      function compute() {
+        if ($("charts").hidden) return;
+        x = rec.x[$("channel").selectedIndex];
+        const n = x.length,
+          m = +$("window").value,
+          r = (m - 1) / 2;
+        y = x.map((_, i) => mean(x.slice(Math.max(0, i - r), i + r + 1)));
+        t = x.map((_, i) => rec.awal + i * d.dt);
+        a = spectrum(y);
+        f = a.map((_, i) => i / (n * d.dt));
+        span = [0, n - 1];
+        $("ma").textContent = "MA" + m;
+        const rms = Math.sqrt(mean(y.map((u, i) => (u - x[i]) ** 2))),
+          q = rough(x);
+        $("sigmeta").innerHTML =
+          "<span>Titik <b>" +
+          num(n) +
+          "</b></span><span>Rerata asli <b>" +
+          num(mean(x)) +
+          "</b></span><span>RMS perubahan <b>" +
+          num(rms) +
+          "</b></span><span>Rasio kekasaran <b>" +
+          num(q > 1e-12 ? rough(y) / q : NaN) +
+          "</b></span>";
+        const peak =
+          a.length > 1 && Math.max(...y) - Math.min(...y) > 1e-12
+            ? 1 + a.slice(1).indexOf(Math.max(...a.slice(1)))
+            : -1;
+        $("fftmeta").innerHTML = a.length
+          ? "<span>Jarak bin <b>" +
+            num(f[1]) +
+            "</b></span><span>Puncak non-DC <b>" +
+            num(f[peak]) +
+            " " +
+            d.unit +
+            "</b></span><span>Amplitudo puncak <b>" +
+            num(a[peak]) +
+            "</b></span>"
+          : "Kurang dari tiga titik. Spektrum tidak dihitung.";
+        $("cf").disabled = $("pf").disabled = $("band").disabled = !a.length;
+        render();
+      }
+      function draw(id, xx, series, lo, hi, xlabel, ylabel) {
+        const canvas = $(id),
+          w = canvas.clientWidth,
+          h = canvas.clientHeight;
+        if (!w) return;
+        canvas.nextElementSibling.hidden = true;
+        const scale = Math.max(2, devicePixelRatio);
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        const g = canvas.getContext("2d");
+        g.scale(scale, scale);
+        g.fillStyle = "white";
+        g.fillRect(0, 0, w, h);
+        g.font = "12px Segoe UI, Arial";
+        g.fillStyle = "#425a68";
+        if (!xx.length) {
+          g.fillText("Spektrum belum tersedia", 20, 55);
+          models[id] = null;
+          return;
+        }
+        const values = series.flatMap((v) => v.y.slice(lo, hi + 1));
+        let min = id === "freq" ? 0 : Math.min(...values),
+          max = Math.max(...values),
+          pad = (max - min) * 0.08 || Math.max(0.01, Math.abs(max) * 0.02);
+        if (id === "time") min -= pad;
+        max += pad;
+        const L = 78,
+          R = w - 23,
+          T = 18,
+          B = h - 50,
+          X = (i) =>
+            hi === lo ? (L + R) / 2 : L + ((R - L) * (i - lo)) / (hi - lo),
+          Y = (v) => B - ((v - min) / (max - min)) * (B - T);
+        const tick = (v) =>
+          Math.abs(v) > 99999 || (Math.abs(v) > 0 && Math.abs(v) < 0.0001)
+            ? v.toExponential(1)
+            : num(v, 4);
+        g.strokeStyle = "#e4ebed";
+        g.lineWidth = 1;
+        g.textAlign = "right";
+        for (let j = 0; j <= 4; j++) {
+          const val = min + ((max - min) * j) / 4,
+            y = Y(val);
+          g.fillText(tick(val), L - 8, y + 4, 56);
+          g.beginPath();
+          g.moveTo(L, y);
+          g.lineTo(R, y);
+          g.stroke();
+        }
+        g.textAlign = "center";
+        const nt = Math.min(w < 500 ? 3 : 6, hi - lo);
+        for (let j = 0; j <= nt; j++) {
+          const k = nt ? Math.round(lo + ((hi - lo) * j) / nt) : lo;
+          g.fillText(tick(xx[k]), X(k), B + 19, 60);
+        }
+        g.fillText(xlabel, (L + R) / 2, h - 5, w - 50);
+        g.save();
+        g.translate(12, (T + B) / 2);
+        g.rotate(-Math.PI / 2);
+        g.fillText(ylabel, 0, 0, B - T);
+        g.restore();
+        for (const [j, line] of series.entries()) {
+          g.strokeStyle = g.fillStyle = line.color;
+          g.lineWidth = id === "freq" ? 1.4 : j === 0 ? 1.25 : 2.05;
+          g.lineJoin = "round";
+          g.beginPath();
+          for (let i = lo; i <= hi; i++) {
+            const sx = X(i),
+              sy = Y(line.y[i]);
+            if (id === "freq") {
+              g.moveTo(sx, B);
+              g.lineTo(sx, sy);
+            } else if (i === lo) g.moveTo(sx, sy);
+            else g.lineTo(sx, sy);
+          }
+          g.stroke();
+          if (hi - lo < 40)
+            for (let i = lo; i <= hi; i++) {
+              g.beginPath();
+              g.arc(X(i), Y(line.y[i]), 2.4, 0, Math.PI * 2);
+              g.fill();
+            }
+        }
+        models[id] = { xx, series, lo, hi, L, R, X, idx: lo };
+      }
+      function render() {
+        if ($("explore").hidden || $("charts").hidden || !x) return;
+        $("reset").disabled = span[0] === 0 && span[1] === x.length - 1;
+        draw(
+          "time",
+          t,
+          [
+            { y: x, color: palette[0], name: "Asli" },
+            { y, color: palette[1], name: $("ma").textContent },
+          ],
+          ...span,
+          d.sumbu,
+          $("channel").value,
+        );
+        draw(
+          "freq",
+          f,
+          [{ y: a, color: palette[0], name: "Amplitudo" }],
+          0,
+          Math.min(
+            a.length - 1,
+            Math.max(1, Math.floor((a.length - 1) * +$("band").value)),
+          ),
+          "Frekuensi (" + d.unit + ")",
+          "Amplitudo",
+        );
+      }
+      for (const id of ["time", "freq"]) {
+        const cv = $(id),
+          tip = cv.nextElementSibling;
+        function idx(e) {
+          const m = models[id];
+          return Math.max(
+            m.lo,
+            Math.min(
+              m.hi,
+              Math.round(
+                m.lo +
+                  ((e.clientX - cv.getBoundingClientRect().left - m.L) *
+                    (m.hi - m.lo)) /
+                    (m.R - m.L),
+              ),
+            ),
+          );
+        }
+        function show(k) {
+          const m = models[id];
+          m.idx = k;
+          tip.textContent =
+            (id === "time" ? d.sumbu : d.unit) +
+            "   " +
+            num(m.xx[k], 7) +
+            "\n" +
+            m.series.map((v) => v.name + "   " + num(v.y[k], 7)).join("\n");
+          tip.hidden = false;
+          tip.style.top = "4px";
+          tip.style.left =
+            Math.max(
+              0,
+              Math.min(cv.clientWidth - tip.offsetWidth, m.X(k) + 10),
+            ) + "px";
+        }
+        cv.onpointermove = (e) => {
+          if (models[id]) show(idx(e));
+        };
+        cv.onpointerleave = () => (tip.hidden = true);
+        cv.onpointerdown = (e) => {
+          if (!models[id]) return;
+          show(idx(e));
+          if (id === "time") {
+            drag = idx(e);
+            cv.setPointerCapture(e.pointerId);
+          }
+        };
+        cv.onpointerup = (e) => {
+          if (id === "time" && drag !== null) {
+            const end = idx(e);
+            if (Math.abs(end - drag) > 1) {
+              span = [Math.min(drag, end), Math.max(drag, end)];
+              render();
+            }
+            drag = null;
+          }
+        };
+        cv.onpointercancel = () => (drag = null);
+        cv.onkeydown = (e) => {
+          const m = models[id];
+          if (e.key === "Escape") tip.hidden = true;
+          if (m && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+            e.preventDefault();
+            show(
+              Math.max(
+                m.lo,
+                Math.min(m.hi, m.idx + (e.key === "ArrowLeft" ? -1 : 1)),
+              ),
+            );
+          }
+        };
+      }
+      function save(name, body, type) {
+        const url = URL.createObjectURL(new Blob([body], { type })),
+          link = document.createElement("a");
+        link.href = url;
+        link.download = name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+      function prefix() {
+        return (
+          pad(d.id) +
+          "_" +
+          $("record").value +
+          "_" +
+          $("channel").value +
+          "_MA" +
+          $("window").value
+        );
+      }
+      function picture(id) {
+        const cv = $(id),
+          out = document.createElement("canvas");
+        out.width = cv.width;
+        out.height = cv.height + 90;
+        const g = out.getContext("2d");
+        g.fillStyle = "white";
+        g.fillRect(0, 0, out.width, out.height);
+        g.fillStyle = "#18303e";
+        g.font = "bold 28px Arial";
+        g.fillText(
+          d.nama + "   /   " + $("channel").value,
+          25,
+          34,
+          out.width - 50,
+        );
+        g.font = "22px Arial";
+        g.fillText(
+          $("record").selectedOptions[0].text +
+            "   /   " +
+            (id === "time" ? "Ungu = asli, hijau = " : "FFT ") +
+            "MA" +
+            $("window").value,
+          25,
+          69,
+          out.width - 50,
+        );
+        g.drawImage(cv, 0, 90);
+        out.toBlob((b) => save(prefix() + "_" + id + ".png", b, "image/png"));
+      }
+      $("csv").onclick = () =>
+        save(
+          prefix() + ".csv",
+          [
+            "posisi,asli,filter",
+            ...t.map((u, i) => [u, x[i], y[i]].join(",")),
+          ].join("\n"),
+          "text/csv",
+        );
+      $("cf").onclick = () =>
+        save(
+          prefix() + "_fft.csv",
+          [
+            "bin,frekuensi,amplitudo",
+            ...f.map((u, i) => [i, u, a[i]].join(",")),
+          ].join("\n"),
+          "text/csv",
+        );
+      $("pf").onclick = () => picture("freq");
+      $("pic").onclick = () => picture("time");
+      $("record").onchange = () => loadRecord();
+      $("channel").onchange = $("window").onchange = compute;
+      $("band").onchange = render;
+      $("reset").onclick = () => {
+        span = [0, x.length - 1];
+        render();
+      };
+      window.addEventListener("resize", render);
+      openSet(2);
+    </script>
+  </body>
+</html>
